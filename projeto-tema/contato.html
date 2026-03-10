@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girly Secrets</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<h1>Girly Secrets</h1>
+</div>
+<p>Espaço para as garotas compartilharem seus segredinhos</p>
+</header>
+
+<div class="container">
+
+<div class="post-form">
+
+<textarea placeholder="Divas que são divas não escondem seus beauty secrets!"></textarea>
+
+<div class="file-upload">
+<input type="file" id="post-image" accept="image/*">
+</div>
+
+<button id="post-button">Publicar</button>
+
+</div>
+
+<div class="posts">
+
+<div class="post">
+
+<div class="post-header">
+
+<img src="https://conteudo.imguol.com.br/c/entretenimento/8e/2019/10/31/bella-hadid-1572538770147_v2_1080x1080.jpg">
+
+<div>
+<h3>Bella Hadid</h3>
+<p>10/05/2023 - 14:30</p>
+</div>
+
+</div>
+
+<div class="post-content">
+<p>Amigas, me indiquem livros de romance para fugir da realidade</p>
+</div>
+
+<div class="post-actions">
+<button>👍 Curtir</button>
+<button>💬 Comentar</button>
+<button>↗️ Compartilhar</button>
+</div>
+
+<div class="comments">
+
+<div class="comment">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPps8_LlwTjQea9cs6IW50Z_VJ3QP5SaHT_g&s">
+
+<div class="comment-content">
+<strong>Naomi Campbell</strong>
+<p>Amiga, vou te indicar meu top 2 Melhor do que nos filmes. Romance hot: Minha Melhor Parte.</p>
+</div>
+
+</div>
+
+<div class="add-comment">
+<input type="text" placeholder="Adicione um comentário...">
+<button>Enviar</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>Desenvolvido por Aline Batista e Anna Luísa | Escola Estadual LEMAF</p>
+</footer>
+
+<script>
+
+document.getElementById('post-button').addEventListener('click', function() {
+
+const postText = document.querySelector('.post-form textarea').value;
+
+const fileInput = document.getElementById('post-image');
+
+if (!postText.trim() && !fileInput.files[0]) {
+
+alert('Por favor, digite algo ou adicione uma imagem para publicar!');
+
+return;
+
+}
+
+alert('Post criado com sucesso!');
+
+document.querySelector('.post-form textarea').value = '';
+
+fileInput.value = '';
+
+});
+
+document.querySelectorAll('.add-comment button').forEach(button => {
+
+button.addEventListener('click', function() {
+
+const commentInput = this.previousElementSibling;
+
+const commentText = commentInput.value;
+
+if (!commentText.trim()) {
+
+alert('Por favor, digite um comentário!');
+
+return;
+
+}
+
+alert('Comentário adicionado!');
+
+commentInput.value = '';
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
